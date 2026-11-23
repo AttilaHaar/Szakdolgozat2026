@@ -2,16 +2,16 @@
     <form class = "form-card" [formGroup] = "form" (ngSubmit) = "submit()" novalidate>        
         <h1>Bejelentkezés</h1>
         <div class = "field">
-            <label for="email">E-mail cím</label>
-            <input type="email" name="email" id="email" formControlName="email" autocomplete="email"/>
+            <label for = "email">E-mail cím</label>
+            <input type = "email" name = "email" id = "email" formControlName = "email" autocomplete="email"/>
             @if(form.controls.email.touched && form.controls.email.invalid) {
                 <small class = "error">Adj meg érvényes e-mail címet.</small>
             }
         </div>
 
         <div class = "field">
-            <label for="password">Jelszó</label>
-            <input type="password" name="password" id="password" />
+            <label for = "password">Jelszó</label>
+            <input type = "password" name = "password" id = "password" formControlName = "password"/>
             @if(form.controls.password.touched && form.controls.password.invalid) {
                 <small class = "error">A jelszó megadása kötelező.</small>
             }
