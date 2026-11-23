@@ -1,0 +1,37 @@
+<main class="auth-page">
+  <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Regisztráció</h1>
+
+    <div class="field">
+      <label for="email">E-mail cím</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="error">Adj meg érvényes e-mail címet.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Jelszó</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">A jelszó legalább 6 karakter legyen.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="confirm">Jelszó megerősítése</label>
+      <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" />
+      @if (form.controls.confirm.touched && form.hasError('mismatch')) {
+        <small class="error">A két jelszó nem egyezik.</small>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">Regisztráció</button>
+
+    <p class="hint">Már van fiókod? <a routerLink="/login">Bejelentkezés</a></p>
+  </form>
+</main>

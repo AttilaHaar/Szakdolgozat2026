@@ -1,0 +1,15 @@
+<header class="topbar">
+  <a routerLink="/" class="brand">LoL Tracker</a>
+
+  @if (auth.currentUser() !== undefined) {
+    <nav class="actions">
+      @if (auth.currentUser()) {
+        <a routerLink="/matches" class="btn">Meccseim</a>
+        <button type="button" class="btn btn-primary" (click)="logout()">Kijelentkezés</button>
+      } @else {
+        <a routerLink="/login" class="btn">Bejelentkezés</a>
+        <a routerLink="/register" class="btn btn-primary">Regisztráció</a>
+      }
+    </nav>
+  }
+</header>
