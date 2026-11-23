@@ -46,5 +46,41 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),
+    provideFirebaseApp(() =>
+      initializeApp({
+        apiKey: 'AIzaSyAI_pvlUfgXJ9I99kPIruQ7i-giTCZ8ZYE',
+        authDomain: 'lol-tracker-53518.firebaseapp.com',
+        projectId: 'lol-tracker-53518',
+        storageBucket: 'lol-tracker-53518.firebasestorage.app',
+        messagingSenderId: '915861059132',
+        appId: '1:915861059132:web:cce7f63e962fd6750db539',
+      }),
+    ),
+    provideAuth(() => getAuth()),
+    provideFirestore(() => getFirestore()),
+    provideFirebaseApp(() =>
+      initializeApp({
+        apiKey: 'AIzaSyAI_pvlUfgXJ9I99kPIruQ7i-giTCZ8ZYE',
+        authDomain: 'lol-tracker-53518.firebaseapp.com',
+        projectId: 'lol-tracker-53518',
+        storageBucket: 'lol-tracker-53518.firebasestorage.app',
+        messagingSenderId: '915861059132',
+        appId: '1:915861059132:web:cce7f63e962fd6750db539',
+      }),
+    ),
+    provideAuth(() => getAuth()),
+    provideFirestore(() => getFirestore()),
+    provideFirebaseApp(() =>
+      initializeApp({
+        apiKey: 'AIzaSyAI_pvlUfgXJ9I99kPIruQ7i-giTCZ8ZYE',
+        authDomain: 'lol-tracker-53518.firebaseapp.com',
+        projectId: 'lol-tracker-53518',
+        storageBucket: 'lol-tracker-53518.firebasestorage.app',
+        messagingSenderId: '915861059132',
+        appId: '1:915861059132:web:cce7f63e962fd6750db539',
+      }),
+    ),
+    provideAuth(() => getAuth()),
+    provideFirestore(() => getFirestore()),
   ],
 };
