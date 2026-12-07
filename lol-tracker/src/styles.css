@@ -1,4 +1,6 @@
 :root {
+    color-scheme: dark;
+
     --bg: #0a1428;
     --surface: #0f1e36;
     --border: #1e3050;
@@ -145,4 +147,19 @@ app-root {
 
 .content {
   flex: 1;
+}
+
+.field textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
 }

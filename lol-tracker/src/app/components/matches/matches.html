@@ -1,0 +1,35 @@
+<div class="matches-page">
+  <section class="side">
+    <app-match-form (saved) = "add($event)" />
+  </section>
+
+  <section class="list">
+    <h1>Meccseim</h1>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    @if (matchService.matches().length === 0) {
+      <p class="hint">Még nincs rögzített meccsed. Add hozzá az elsőt az űrlappal.</p>
+    }
+
+    <div class="cards">
+      @for (m of matchService.matches(); track m.id) {
+        <article class="match-card" [class.win]="m.win" [class.loss]="!m.win">
+          <header>
+            <span class="badge">{{ m.win ? 'Győzelem' : 'Vereség' }}</span>
+            <time>{{ m.playedAt | date: 'yyyy.MM.dd HH:mm' }}</time>
+          </header>
+          <h3>{{ m.champion }} <span class="vs">vs</span> {{ m.enemy }}</h3>
+          @if (m.notes) {
+            <p class="notes">{{ m.notes }}</p>
+          }
+          <footer>
+            <button type="button" class="btn btn-small" (click)="remove(m)">Törlés</button>
+          </footer>
+        </article>
+      }
+    </div>
+  </section>
+</div>

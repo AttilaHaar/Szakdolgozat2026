@@ -1,0 +1,55 @@
+.match-form {
+  max-width: none;
+}
+
+.result {
+  border: none;
+}
+
+.result legend {
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.result-options {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.choice {
+  position: relative;
+  flex: 1;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice span {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+}
+
+.choice-win input:checked + span {
+  border-color: var(--win);
+  background: rgba(47, 182, 124, 0.12);
+  color: var(--win);
+}
+
+.choice-loss input:checked + span {
+  border-color: var(--loss);
+  background: rgba(209, 73, 91, 0.12);
+  color: var(--loss);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}

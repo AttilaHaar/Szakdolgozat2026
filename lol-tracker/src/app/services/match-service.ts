@@ -27,23 +27,23 @@ export class MatchService {
     { initialValue: [] as Match[] },
   );
 
-  private matchPath(): string {
+  private matchesPath(): string {
     const uid = this.auth.currentUser?.uid;
     if(!uid) {
       throw new Error("Nincs bejelentkezett felhasználó.");
     }
-      return 'users/${uid}/matches';
+      return `users/${uid}/matches`;
   }
 
   add(match: Omit<Match, 'id'>) {
-    return addDoc(collection(this.firestore, this.matchPath()), match);
+    return addDoc(collection(this.firestore, this.matchesPath()), match);
   }
 
   update(id:string, changes: Partial<Omit<Match, 'id' >>) {
-    return updateDoc(doc(this.firestore, '${this.matchesPath()}/${id}'), changes);
+    return updateDoc(doc(this.firestore, `${this.matchesPath()}/${id}`), changes);
   }
 
   remove(id: string) {
-    return deleteDoc(doc(this.firestore, '${this.matchesPath()}/${id}'));
+    return deleteDoc(doc(this.firestore, `${this.matchesPath()}/${id}`));
   }
 }

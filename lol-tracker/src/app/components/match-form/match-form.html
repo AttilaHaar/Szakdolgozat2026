@@ -1,0 +1,54 @@
+<form class = "form-card match-form" [formGroup] = "form" (ngSubmit) = "submit()" novalidate>
+    <h2>Új meccs rögzítése</h2>
+
+    <div class = "field">
+        <label for = "champion">Mivel játszottál?</label>
+        <input id = "champion" formControlName = "champion" list = "champion-list" autocomplete="off" />
+        @if(form.controls.champion.touched && form.controls.champion.invalid) {
+            <small class = "error">Válassz egy hőst a listából.</small>
+        }
+    </div>
+
+    <div class = "field">
+        <label for = "enemy">Ki ellen játszottál?</label>
+        <input id = "enemy" formControlName = "enemy" list = "champion-list" autocomplete="off" />
+        @if(form.controls.enemy.touched && form.controls.enemy.invalid) {
+            <small class = "error">Válassz egy hőst a listából.</small>
+        }
+    </div>
+
+    <div class = "field">
+        <label for = "playedAt">Mikor játszottad?</label>
+        <input id = "playedAt" type = "datetime-local" formControlName = "playedAt" />
+        @if(form.controls.playedAt.touched && form.controls.playedAt.invalid) {
+            <small class = "error">Adj meg egy érvényes időpontot.</small>
+        }
+    </div>
+
+    <fieldset class = "result">
+        <legend>Eredmény</legend>
+        <div class = "result-options">
+            <label class = "choice choice-win">
+                <input type = "radio" formControlName = "win" [value] = "true" />
+                <span>Győzelem</span>
+            </label>
+            <label class = "choice choice-loss">
+                <input type = "radio" formControlName = "win" [value] = "false" />
+                <span>Vereség</span>
+            </label>
+        </div>
+    </fieldset>
+
+    <div class = "field">
+        <label for = "notes">Tapasztalatok - Észrevételek</label>
+        <textarea id = "notes" formControlName = "notes" rows = "3" maxlength="500"></textarea>
+    </div>
+
+    <button type = "submit" class = "btn btn-primary">Mentés</button>
+
+    <datalist id = "champion-list">
+        @for(c of champions; track c) {
+            <option [value]="c"></option>
+        }
+    </datalist>
+</form>
