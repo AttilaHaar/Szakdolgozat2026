@@ -1,5 +1,5 @@
 <form class = "form-card match-form" [formGroup] = "form" (ngSubmit) = "submit()" novalidate>
-    <h2>Új meccs rögzítése</h2>
+    <h2>{{ match() ? "Meccs módosítása" : "Új meccs rögzítése" }}</h2>
 
     <div class = "field">
         <label for = "champion">Mivel játszottál?</label>
@@ -44,7 +44,14 @@
         <textarea id = "notes" formControlName = "notes" rows = "3" maxlength="500"></textarea>
     </div>
 
-    <button type = "submit" class = "btn btn-primary">Mentés</button>
+    <div class = "form-action">
+        <button type = "submit" class = "btn btn-primary">
+            {{ match() ? "Módosítás mentése" : "Mentés" }}
+        </button>
+        @if(match()) {
+            <button type = "button" class = "btn" (click) = "cancelled.emit()">Mégse</button>
+        }
+    </div>
 
     <datalist id = "champion-list">
         @for(c of champions; track c) {

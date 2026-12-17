@@ -53,3 +53,12 @@
   outline: 2px solid var(--teal);
   outline-offset: 1px;
 }
+
+.form-action {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.form-action .btn {
+  flex: 1;
+}

@@ -1,6 +1,6 @@
 <div class="matches-page">
   <section class="side">
-    <app-match-form (saved)="add($event)" />
+    <app-match-form [match] = "editing()" (saved)="add($event)" (cancelled)="cancelEdit()"/>
   </section>
 
   <section class="list">
@@ -10,13 +10,28 @@
       <p class="error" role="alert">{{ error() }}</p>
     }
 
+    @if (matchService.matches().length > 0) {
+      <div class="field search">
+        <label for="search">Keresés</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Hős, ellenfél vagy leírás"
+          [value]="search()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    }
+
     @if (matchService.matches().length === 0) {
-      <p class="hint">Még nincs rögzített meccsed. Add hozzá az elsőt az űrlappal.</p>
+      <p class="hint">Még nincs rögzített meccsed.</p>
+    } @else if (filtered().length === 0) {
+      <p class="hint">Nincs a keresésnek megfelelő meccs.</p>
     }
 
     <div class="cards">
-      @for (m of matchService.matches(); track m.id) {
-        <article class="match-card" [class.win]="m.win" [class.loss]="!m.win">
+      @for (m of filtered(); track m.id) {
+        <article class="match-card" [class.win]="m.win" [class.loss]="!m.win" [class.editing]="editing()?.id === m.id">
           <header>
             <span class="badge">{{ m.win ? 'Győzelem' : 'Vereség' }}</span>
             <time>{{ m.playedAt | date: 'yyyy.MM.dd HH:mm' }}</time>
@@ -26,6 +41,7 @@
             <p class="notes">{{ m.notes }}</p>
           }
           <footer>
+            <button type="button" class="btn btn-small" (click)="edit(m)">Módosítás</button>
             <button type="button" class="btn btn-small" (click)="remove(m)">Törlés</button>
           </footer>
         </article>

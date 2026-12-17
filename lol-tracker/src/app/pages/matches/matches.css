@@ -89,6 +89,15 @@
   font-size: 0.875rem;
 }
 
+.search {
+  margin-bottom: 1rem;
+}
+
+.match-card.editing {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
 @media (min-width: 900px) {
   .matches-page {
     grid-template-columns: 340px 1fr;

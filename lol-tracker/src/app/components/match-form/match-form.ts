@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, output, effect, input } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 
 import { CHAMPIONS } from '../../models/champion';
@@ -8,7 +8,7 @@ function championValidator(control: AbstractControl): ValidationErrors | null {
   return CHAMPIONS.includes(control.value) ? null : { unknownChampion: true }
 }
 
-function nowLocalInput(): string {
+function toLocalInput(time: number = Date.now()): string {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 16);
@@ -29,14 +29,29 @@ export class MatchForm {
   private readonly fb = inject(FormBuilder);
   readonly saved = output<Omit<Match, 'id'>>();
   protected readonly champions = CHAMPIONS;
+  readonly match = input<Match | null>(null);
+  readonly cancelled = output<void>();
 
   protected readonly form = this.fb.nonNullable.group({
     champion: ['', championValidator],
     enemy: ['', championValidator],
     win: [true],
     notes: ['', Validators.maxLength(500)],
-    playedAt: [nowLocalInput(), playedAtValidator],
+    playedAt: [toLocalInput(), playedAtValidator],
   });
+
+  constructor() {
+    effect(() => {
+      const m = this.match();
+      this.form.reset({
+        champion: m?.champion ?? '',
+        enemy: m?.enemy ?? '',
+        win: m?.win ?? true,
+        notes: m?.notes ?? '',
+        playedAt: toLocalInput(m?.playedAt),
+      });
+    });
+  }
 
   protected submit() {
     if(this.form.invalid) {
@@ -57,7 +72,7 @@ export class MatchForm {
       enemy: '',
       win: true,
       notes: '',
-      playedAt: nowLocalInput(),
+      playedAt: toLocalInput(),
     });
   }
 }
