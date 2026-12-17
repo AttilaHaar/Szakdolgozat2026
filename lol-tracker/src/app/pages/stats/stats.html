@@ -1,0 +1,64 @@
+<div class="stats-page">
+    <h1>Statisztikák</h1>
+
+    @if(total() === 0) {
+        <p class="hint">Még nincs adat. Rögzíts néhány meccset.</p>
+    } @else {
+        <section class="tiles">
+            <div class="tile">
+                <span class="value">{{ total() }}</span>
+                <span class="label">Meccs</span>
+            </div>
+            <div class="tile">
+                <span class="value win"> {{ wins() }}</span>
+                <span class="label">Győzelem</span>
+            </div>
+            <div class="tile">
+                <span class="value loss"> {{ losses() }} </span>
+                <span class="label">Vereség</span>
+            </div>
+            <div class="tile">
+                <span class="value"> {{ winRate() | percent: '1.0-0' }} </span>
+                <span class="label">Győzelmi arány</span>
+            </div>
+        </section>
+
+        <div class="columns">
+            <section class="panel">
+                <h2>Legjobb 10 hősöd</h2>
+                <ul class="rows">
+                    @for (r of bestChampions(); track r.name) {
+                        <li>
+                            <div class="row-head">
+                                <span> {{ r.name }} </span>
+                                <span class="muted"> {{r.wins}}/{{r.games}} | {{ r.rate | percent: "1.0-0" }}</span>
+                            </div>
+                        </li>
+                    } @empty {
+                        <li class="muted">
+                            Hősönként legalább {{ minGames }} meccs kell a listához.
+                        </li>
+                    }
+                </ul>
+            </section>
+
+            <section class="panel worst">
+                <h2>Legnehezebb 10 ellenfeled</h2>
+                <ul class="rows">
+                    @for (r of worstEnemies(); track r.name) {
+                        <li>
+                            <div class="row-head">
+                                <span> {{ r.name }} </span>
+                                <span class="muted"> {{r.wins}}/{{r.games}} | {{ r.rate | percent: "1.0-0" }}</span>
+                            </div>
+                        </li>
+                    } @empty {
+                        <li class="muted">
+                            Ellenfelenként legalább {{ minGames }} meccs kell a listához.
+                        </li>
+                    }
+                </ul>
+            </section>
+        </div>
+    }
+</div>

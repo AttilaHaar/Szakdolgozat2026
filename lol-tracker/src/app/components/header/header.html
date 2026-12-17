@@ -1,14 +1,16 @@
 <header class="topbar">
-  <a routerLink="/" class="brand">LoL Tracker</a>
+  <a routerLink="/" class="brand">MOBA fejlődés</a>
 
   @if (auth.currentUser() !== undefined) {
-    <nav class="actions">
+    <nav class = "actions">
       @if (auth.currentUser()) {
-        <a routerLink="/matches" class="btn">Meccseim</a>
-        <button type="button" class="btn btn-primary" (click)="logout()">Kijelentkezés</button>
+        <a routerLink = "/matches" class = "btn">Meccseim</a>
+        <a routerLink = "/stats" class = "btn">Statisztika</a>
+        <a routerLink = "/recommend" class = "btn">Ajánlás</a>
+        <button type = "button" class = "btn btn-primary" (click)="logout()">Kijelentkezés</button>
       } @else {
-        <a routerLink="/login" class="btn">Bejelentkezés</a>
-        <a routerLink="/register" class="btn btn-primary">Regisztráció</a>
+        <a routerLink = "/login" class = "btn">Bejelentkezés</a>
+        <a routerLink = "/register" class = "btn btn-primary">Regisztráció</a>
       }
     </nav>
   }

@@ -1,0 +1,52 @@
+<div class="recommend-page">
+  <h1>Ajánlás</h1>
+  <p class="intro">
+    Add meg az ellenfél hősét, és megmutatjuk, melyik hősöddel állsz a legjobban ellene a
+    rögzített meccseid alapján.
+  </p>
+
+  <div class="field">
+    <label for="enemy">Ellenfél hőse</label>
+    <input
+      id="enemy"
+      list="recommend-list"
+      autocomplete="off"
+      placeholder="pl. Aatrox"
+      [value]="query()"
+      (input)="onInput($event)"
+    />
+  </div>
+
+  <datalist id="recommend-list">
+    @for (c of champions; track c) {
+      <option [value]="c"></option>
+    }
+  </datalist>
+
+  @if (!query().trim()) {
+    <p class="hint">Kezdj el gépelni, és válassz egy hőst a listából.</p>
+  } @else if (!enemy()) {
+    <p class="hint">Válassz egy hőst a listából.</p>
+  } @else if (gamesAgainst() === 0) {
+    <p class="hint">{{ enemy() }} ellen még nincs rögzített meccsed, ezért nem tudunk ajánlani.</p>
+  } @else if (results().length === 0) {
+    <p class="hint">
+      {{ enemy() }} ellen eddig egyik hősöddel sem értél el legalább 50%-os győzelmi arányt
+      ({{ gamesAgainst() }} meccs alapján).
+    </p>
+  } @else {
+    <h2>Ajánlott hősök {{ enemy() }} ellen</h2>
+    <ol class="results">
+      @for (r of results(); track r.name; let i = $index) {
+        <li class="result">
+          <span class="rank">{{ i + 1 }}</span>
+          <div class="info">
+            <strong>{{ r.name }}</strong>
+            <span class="muted">{{ r.wins }}/{{ r.games }} meccs</span>
+          </div>
+          <span class="rate">{{ r.rate | percent: '1.0-0' }}</span>
+        </li>
+      }
+    </ol>
+  }
+</div>
