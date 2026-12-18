@@ -1,6 +1,6 @@
 <div class="matches-page">
   <section class="side">
-    <app-match-form [match] = "editing()" (saved)="add($event)" (cancelled)="cancelEdit()"/>
+    <app-match-form [match] = "editing()" (saved)="save($event)" (cancelled)="cancelEdit()"/>
   </section>
 
   <section class="list">
