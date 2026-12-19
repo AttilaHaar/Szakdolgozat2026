@@ -2,7 +2,6 @@ import { Match } from "./match";
 
 export const MIN_GAMES = 1;
 const LIMIT = 10;
-const REC_LIMIT = 3;
 
 export interface Summary {
     name: string;
@@ -23,7 +22,6 @@ export function summary(matches: Match[], key: (m: Match) => string): Summary[] 
     }
     groups.set(k, entry);
   }
-
   return [...groups].map(([name, { wins, games }]) => ({ name, wins, games, rate: wins / games, }));
 }
 
@@ -41,7 +39,7 @@ export function worst(items: Summary[], limit = LIMIT): Summary[] {
     .slice(0, limit);
 }
 
-export function recommend(matches: Match[], enemy: string, limit = REC_LIMIT): Summary[] {
+export function recommend(matches: Match[], enemy: string, limit = 3): Summary[] {
   const against = matches.filter((m) => m.enemy === enemy);
   const candidates = summary(against, (m) => m.champion).filter((s) => s.rate >= 0.5);
   return best(candidates, limit);

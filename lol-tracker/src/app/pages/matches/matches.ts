@@ -13,7 +13,6 @@ import { MatchService } from '../../services/match-service';
 export class Matches {
   protected readonly matchService = inject(MatchService);
   protected readonly error = signal('');
-
   protected readonly editing = signal<Match | null>(null);
   protected readonly search = signal('');
 
